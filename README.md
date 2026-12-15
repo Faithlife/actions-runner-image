@@ -37,7 +37,7 @@ The `windows/vs2026.Dockerfile` image starts from the .NET Framework 4.8.1 LTSC 
 * [Azure CLI](https://community.chocolatey.org/packages/azure-cli)
 * [Git for Windows](https://community.chocolatey.org/packages/git.install)
 * [.NET 8 SDK, .NET 9 SDK, .NET 10 SDK](https://dotnet.microsoft.com/)
-* [Visual C++ Tools](https://learn.microsoft.com/visualstudio/install/workload-component-id-vs-build-tools?view=visualstudio#desktop-development-with-c++)
+* [Visual C++ Tools](https://learn.microsoft.com/visualstudio/install/workload-component-id-vs-build-tools?view=visualstudio#desktop-development-with-c)
 * [zstd](https://community.chocolatey.org/packages/zstandard)
 
 #### Building Locally
