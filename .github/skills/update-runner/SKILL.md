@@ -16,12 +16,14 @@ Run this in the terminal to fetch the latest release and extract the version and
 ```powershell
 $release = gh release view --repo actions/runner --json tagName,body | ConvertFrom-Json
 $version = $release.tagName -replace '^v', ''
-$hash = ($release.body -split '\r?\n' | Select-String "actions-runner-win-x64-$version\.zip" | Select-Object -First 1).Line -replace '^(\S+)\s+.*', '$1'
+$runnerLine = $release.body -split '\r?\n' | Where-Object { $_ -match "actions-runner-win-x64-$version\.zip" -and $_ -match '<!-- BEGIN SHA win-x64 -->' } | Select-Object -First 1
+$hashMatch = [regex]::Match($runnerLine, '<!-- BEGIN SHA win-x64 -->([0-9a-f]{64})<!-- END SHA win-x64 -->')
+$hash = $hashMatch.Groups[1].Value
 Write-Host "Version: $version"
 Write-Host "Hash:    $hash"
 ```
 
-The release body contains lines of the form `<sha256hex>  actions-runner-win-x64-<version>.zip`. The regex above extracts the leading hex string.
+The release body includes the Windows x64 SHA256 hash in `<!-- BEGIN SHA win-x64 -->...<!-- END SHA win-x64 -->` markers on the matching archive line. The regex extracts the 64-character lowercase hex hash between those markers.
 
 If `$hash` is empty or doesn't look like a 64-character hex string, inspect `$release.body` directly to find the correct line format and adjust the `Select-String` pattern accordingly.
 
