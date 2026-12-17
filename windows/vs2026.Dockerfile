@@ -4,8 +4,8 @@ ARG BASE
 FROM mcr.microsoft.com/dotnet/framework/sdk:${BASE}
 
 # latest values from https://github.com/actions/runner/releases for actions-runner-win-x64-N.N.N.zip
-ARG RUNNER_VERSION=2.339.0
-ARG RUNNER_DOWNLOAD_HASH=49e22434985b55afba13e17301bdb2a67eee043f5528f65f261a6e7dda2bfded
+ARG RUNNER_VERSION=2.339.1
+ARG RUNNER_DOWNLOAD_HASH=f9db00513c1fd98332b2a58c3a4ddc9598074e90f729f465c71a3057048ec54d
 
 # VS commands adapted from https://github.com/microsoft/dotnet-framework-docker/blob/main/src/sdk/4.8.1/windowsservercore-ltsc2025/Dockerfile
 SHELL [ "cmd.exe", "/S", "/C" ]
