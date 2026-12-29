@@ -69,6 +69,13 @@ RUN $validExitCodes = @(0, 1641, 3010); choco install azure-cli --no-progress -y
     if ($validExitCodes -notcontains $LASTEXITCODE) { throw "Failed to install azure-cli via Chocolatey (exit code $LASTEXITCODE)." }; `
     if (-not (choco list azure-cli --exact | Select-String '^azure-cli ' -Quiet)) { throw "Chocolatey did not report azure-cli as installed." }
 
+RUN $bicepPath = Join-Path $env:ProgramFiles 'Bicep CLI'; `
+    New-Item -ItemType Directory -Path $bicepPath | Out-Null; `
+    Invoke-WebRequest -Uri 'https://github.com/Azure/bicep/releases/latest/download/bicep-win-x64.exe' -OutFile (Join-Path $bicepPath 'bicep.exe'); `
+    [Environment]::SetEnvironmentVariable('PATH', [Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' + $bicepPath, 'Machine'); `
+    & (Join-Path $bicepPath 'bicep.exe') --version; `
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to install Bicep CLI.' }
+
 RUN $validExitCodes = @(0, 1641, 3010); choco install zstandard --no-progress -y; `
     if ($validExitCodes -notcontains $LASTEXITCODE) { throw "Failed to install zstandard via Chocolatey (exit code $LASTEXITCODE)." }; `
     if (-not (choco list zstandard --exact | Select-String '^zstandard ' -Quiet)) { throw "Chocolatey did not report zstandard as installed." }
